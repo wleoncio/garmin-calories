@@ -1,0 +1,9 @@
+<resources>
+    <string id="MainDayTarget">Ziel</string>
+    <string id="MainDayConsumed">Aufgenommen</string>
+    <string id="MainDayRest">Verbleibend</string>
+    <string id="MenuSettingString">Einstellungen</string>
+    <string id="MenuTargetTitle">Grundumsatz</string>
+    <string id="MenuTargetSubtitle">Anpassen</string>
+    <string id="MenuTargetPicker">Prozent</string>
+</resources>

@@ -1,8 +1,16 @@
 import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
+import Toybox.Time;
+
+var eatCalories;
+var eatDate;
+var ownTarget=false;
+var ownTargetOffset;
 
 class CaloriesApp extends Application.AppBase {
+
+    hidden var _controller;
 
     function initialize() {
         AppBase.initialize();
@@ -10,16 +18,37 @@ class CaloriesApp extends Application.AppBase {
 
     // onStart() is called on application start up
     function onStart(state as Dictionary?) as Void {
+        
+        eatCalories     = self.Storage.getValue("CALORIES");
+        eatDate         = self.Storage.getValue("DATE");
+        ownTargetOffset = self.Storage.getValue("OTO");
+        
+        var today       = Time.today().value();
+
+        if (ownTargetOffset == null) {ownTargetOffset = 100;}
+
+        if (eatCalories == null || eatDate == null || eatDate != today) {
+            eatCalories = 0;
+            eatDate = today;
+        }
     }
 
     // onStop() is called when your application is exiting
     function onStop(state as Dictionary?) as Void {
     }
 
-    // Return the initial view of your application here
-    function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [ new CaloriesView() ];
+    //public function getInitialView() as Array<Views or InputDelegates>? {
+    public function getInitialView() as [Views] or [Views, InputDelegates] {
+        var view     = new $.CaloriesView();
+        var delegate = new $.CaloriesDelegate(self, view);
+        //return [ view, delegate] as Array<Views or InputDelegates>;
+        return [view, delegate];
     }
+
+    (:glance)    
+	function getGlanceView() {
+        return [ new CaloriesGlanceView() ];
+    } 
 
 }
 

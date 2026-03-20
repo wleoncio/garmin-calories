@@ -1,0 +1,9 @@
+<resources>
+    <string id="MainDayTarget">Target</string>
+    <string id="MainDayConsumed">Consumed</string>
+    <string id="MainDayRest">Rest</string>
+    <string id="MenuSettingString">Settings</string>
+    <string id="MenuTargetTitle">Target</string>
+    <string id="MenuTargetSubtitle">BMR [%]</string>
+    <string id="MenuTargetPicker">BMR [%]</string>
+</resources>
